@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Donation System</title>
+</head>
+<body>
+    <h1>🩸 Blood Donation Management</h1>
+    <nav>
+        <a href="{% url 'home' %}">Home</a> |
+        <a href="{% url 'donate_blood' %}">Donate Blood</a> |
+        <a href="{% url 'request_blood' %}">Request Blood</a>
+        {% if user.is_authenticated %}
+            ({{ user.username }}) | <a href="/admin/logout/">Logout</a>
+        {% else %}
+            <a href="/admin/login/">Login</a>
+        {% endif %}
+    </nav>
+    <hr>
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color:green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+</body>
+</html>

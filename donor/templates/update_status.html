@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Update Status ({{ model_name }})</h2>
+<form method="post">
+    {% csrf_token %}
+    <select name="status">
+        <option value="pending" {% if obj.status == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="approved" {% if obj.status == 'approved' %}selected{% endif %}>Approved</option>
+        <option value="rejected" {% if obj.status == 'rejected' %}selected{% endif %}>Rejected</option>
+    </select>
+    <button type="submit">Update</button>
+</form>
+{% endblock %}

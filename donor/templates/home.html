@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Available Donations</h2>
+<ul>
+    {% for d in donations %}
+        <li>{{ d.blood_group }} - {{ d.quantity }} ml - {{ d.location }} ({{ d.status }}) by {{ d.donor.username }}
+        {% if user.is_staff %}
+            <a href="{% url 'update_status' 'donation' d.id %}">Update</a>
+        {% endif %}
+        </li>
+    {% empty %}
+        <p>No donations yet.</p>
+    {% endfor %}
+</ul>
+
+<h2>Blood Requests</h2>
+<ul>
+    {% for r in requests %}
+        <li>{{ r.blood_group }} - {{ r.quantity }} ml - {{ r.location }} ({{ r.status }}) by {{ r.requester.username }}
+        {% if user.is_staff %}
+            <a href="{% url 'update_status' 'request' r.id %}">Update</a>
+        {% endif %}
+        </li>
+    {% empty %}
+        <p>No requests yet.</p>
+    {% endfor %}
+</ul>
+{% endblock %}
